@@ -1,0 +1,293 @@
+.search-bar {
+    display: flex;
+    align-items: center;
+    padding: 16rpx 24rpx;
+    background: #ffffff;
+}
+
+.search-input {
+    flex: 1;
+    background: #f5f7fa;
+    border-radius: 36rpx;
+    padding: 14rpx 28rpx;
+    font-size: 28rpx;
+}
+
+.btn-random {
+    margin-left: 16rpx;
+    color: #4e5969;
+    font-size: 28rpx;
+    white-space: nowrap;
+}
+
+.btn-add-dish {
+    margin-left: 16rpx;
+    color: #e8664c;
+    font-size: 28rpx;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.menu-body {
+    display: flex;
+    height: calc(100vh - 176rpx);
+}
+
+.cat-col {
+    width: 160rpx;
+    background: #ffffff;
+    height: 100%;
+    flex-shrink: 0;
+}
+
+.cat-item {
+    padding: 30rpx 16rpx;
+    text-align: center;
+    font-size: 28rpx;
+    color: #4e5969;
+}
+
+.cat-on {
+    color: #e8664c;
+    font-weight: 600;
+    background: #fdf0ed;
+    border-radius: 0 24rpx 24rpx 0;
+}
+
+.dish-col {
+    flex: 1;
+    height: 100%;
+    padding: 16rpx;
+    box-sizing: border-box;
+}
+
+.dish-card {
+    position: relative;
+    display: flex;
+    background: #ffffff;
+    border-radius: 16rpx;
+    padding: 20rpx;
+    margin-bottom: 16rpx;
+}
+
+.dish-cover {
+    width: 140rpx;
+    height: 140rpx;
+    border-radius: 12rpx;
+    flex-shrink: 0;
+}
+
+.dish-cover-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60rpx;
+    background: #fdf0ed;
+}
+
+.dish-info {
+    flex: 1;
+    margin-left: 20rpx;
+    overflow: hidden;
+}
+
+.dish-name {
+    font-size: 32rpx;
+    font-weight: 600;
+}
+
+.dish-meta {
+    margin-top: 10rpx;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10rpx;
+}
+
+.tag {
+    background: #f5f7fa;
+    color: #86909c;
+    font-size: 22rpx;
+    padding: 4rpx 14rpx;
+    border-radius: 8rpx;
+}
+
+.dish-sub {
+    margin-top: 10rpx;
+}
+
+.dish-add {
+    position: absolute;
+    right: 24rpx;
+    bottom: 24rpx;
+    width: 56rpx;
+    height: 56rpx;
+    line-height: 52rpx;
+    text-align: center;
+    border-radius: 50%;
+    background: #e8664c;
+    color: #ffffff;
+    font-size: 40rpx;
+}
+
+.cart-bar {
+    position: fixed;
+    left: 24rpx;
+    right: 24rpx;
+    bottom: 30rpx;
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border-radius: 48rpx;
+    padding: 16rpx 16rpx 16rpx 32rpx;
+    box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.12);
+}
+
+.cart-info {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    font-size: 28rpx;
+}
+
+.cart-badge {
+    background: #e8664c;
+    color: #ffffff;
+    min-width: 40rpx;
+    height: 40rpx;
+    line-height: 40rpx;
+    text-align: center;
+    border-radius: 20rpx;
+    font-size: 24rpx;
+    margin-right: 16rpx;
+    padding: 0 8rpx;
+}
+
+.cart-go {
+    width: 220rpx;
+    margin: 0;
+}
+
+.cart-clear {
+    font-size: 26rpx;
+    color: #999;
+    padding: 12rpx 20rpx;
+}
+
+.list-bottom-space {
+    height: 140rpx;
+}
+
+/* 标签筛选栏 */
+.tag-bar {
+    display: flex;
+    white-space: nowrap;
+    padding: 10rpx 24rpx 12rpx;
+    background: #ffffff;
+    box-sizing: border-box;
+    height: 80rpx;
+}
+.tag-pill {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    height: 54rpx;
+    padding: 0 22rpx;
+    margin-right: 14rpx;
+    border-radius: 999rpx;
+    background: #f5f7fa;
+    color: #6b7280;
+    font-size: 24rpx;
+}
+.tag-pill-on {
+    background: #fdece8;
+    color: #e8664c;
+    font-weight: 600;
+}
+.tag-pill-clear {
+    background: #e8664c;
+    color: #fff;
+    font-weight: 600;
+}
+.tag-pill-n {
+    margin-left: 8rpx;
+    font-size: 20rpx;
+    opacity: 0.65;
+}
+.tag-hot {
+    background: #fff3ef;
+    color: #e8664c;
+}
+.menu-body.with-tags {
+    height: calc(100vh - 256rpx);
+}
+
+/* 同步提示：浮在上面，不挤压左右分栏的高度 */
+.sync-hint-float {
+    position: fixed;
+    left: 24rpx;
+    right: 24rpx;
+    top: 100rpx;
+    margin: 0;
+    z-index: 20;
+    background: #eef8f6;
+    box-shadow: 0 8rpx 24rpx rgba(47, 158, 143, 0.16);
+}
+
+/* 没填原料的菜：买菜清单带不出材料 */
+.tag-warn {
+    background: #fff7e8;
+    color: #c47f17;
+}
+
+/* ===== 想吃清单 ===== */
+.want-bar {
+    display: flex;
+    align-items: center;
+    margin: 0 24rpx 12rpx;
+    padding: 14rpx 22rpx;
+    background: #fff7ed;
+    border: 1rpx solid #ffe3d1;
+    border-radius: 16rpx;
+}
+
+.want-bar-icon {
+    font-size: 32rpx;
+    margin-right: 14rpx;
+}
+
+.want-bar-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.want-bar-title {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: #b45309;
+}
+
+.want-bar-sub {
+    font-size: 22rpx;
+    color: #c98a4b;
+    margin-top: 2rpx;
+}
+
+.want-bar-more {
+    font-size: 24rpx;
+    color: #e8664c;
+}
+
+.dish-want {
+    position: absolute;
+    right: 96rpx;
+    bottom: 24rpx;
+    width: 56rpx;
+    height: 56rpx;
+    line-height: 52rpx;
+    text-align: center;
+    border-radius: 50%;
+    background: #fff1ec;
+    color: #e8664c;
+    font-size: 32rpx;
+}

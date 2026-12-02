@@ -1,0 +1,149 @@
+.detail-cover {
+    width: 100%;
+    height: 420rpx;
+}
+
+.detail-name {
+    font-size: 40rpx;
+    font-weight: 700;
+}
+
+.detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12rpx;
+    margin-top: 16rpx;
+}
+
+.tag {
+    background: #f5f7fa;
+    color: #86909c;
+    font-size: 24rpx;
+    padding: 6rpx 18rpx;
+    border-radius: 10rpx;
+}
+
+.detail-actions {
+    display: flex;
+    gap: 16rpx;
+    margin-top: 28rpx;
+}
+
+.act {
+    flex: 1;
+    margin: 0;
+    font-size: 28rpx;
+}
+
+.ing-cols {
+    display: flex;
+    gap: 12rpx;
+}
+
+.ing-col {
+    flex: 1;
+}
+
+.ing-title {
+    font-weight: 600;
+    font-size: 28rpx;
+    margin-bottom: 12rpx;
+    color: #e8664c;
+}
+
+.ing-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 26rpx;
+    padding: 6rpx 0;
+}
+
+.ing-name {
+    color: #1f2329;
+}
+
+.ing-amount {
+    color: #86909c;
+    text-align: right;
+}
+
+.ing-none {
+    font-size: 24rpx;
+}
+
+.step-row {
+    display: flex;
+    padding: 20rpx 0;
+    border-bottom: 1rpx solid #f0f2f5;
+}
+
+.step-row:last-child {
+    border-bottom: none;
+}
+
+.step-no {
+    width: 44rpx;
+    height: 44rpx;
+    line-height: 44rpx;
+    text-align: center;
+    border-radius: 50%;
+    background: #e8664c;
+    color: #fff;
+    font-size: 26rpx;
+    flex-shrink: 0;
+}
+
+.step-body {
+    flex: 1;
+    margin: 0 16rpx;
+}
+
+.step-text {
+    font-size: 30rpx;
+    line-height: 1.6;
+}
+
+.step-timer {
+    margin-top: 8rpx;
+}
+
+.step-img {
+    width: 160rpx;
+    height: 160rpx;
+    border-radius: 12rpx;
+    flex-shrink: 0;
+}
+
+.tips {
+    color: #4e5969;
+    line-height: 1.7;
+}
+
+.bottom-space {
+    height: 60rpx;
+}
+
+.tag-hot {
+    background: #fff3ef;
+    color: #e8664c;
+}
+
+/* 缺原料提醒 */
+.detail-warn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 16rpx 24rpx 0;
+    padding: 18rpx 24rpx;
+    background: #fff7e8;
+    color: #b06d0a;
+    font-size: 25rpx;
+    border-radius: 12rpx;
+}
+
+.detail-warn-go {
+    color: #e8664c;
+    font-weight: 600;
+    margin-left: 16rpx;
+    flex-shrink: 0;
+}

@@ -1,0 +1,65 @@
+<view wx:if="{{!isMember}}" class="card join-card">
+  <view class="join-title">还没加入这本菜谱</view>
+  <view class="text-secondary">这本菜谱只有两位主人，输入对方给的 6 位邀请码就能一起用。</view>
+  <button class="btn-primary join-btn" bindtap="joinNow" disabled="{{joining}}">
+    {{joining ? '加入中…' : '输入邀请码加入'}}
+  </button>
+</view>
+
+<view class="user-card">
+  <view class="avatar">{{avatarChar}}</view>
+  <view class="user-info">
+    <view class="user-name">{{nickname || '未设置昵称'}}</view>
+    <view class="text-secondary">点右上角设置你们怎么互相称呼</view>
+  </view>
+  <view class="user-edit" bindtap="editNickname">改昵称</view>
+</view>
+
+<view wx:if="{{isMember}}" class="card member-card">
+  <view class="member-head">
+    <text class="member-title">这本菜谱的成员</text>
+    <text wx:if="{{inviteCode}}" class="member-code" bindtap="copyInvite">邀请码 {{inviteCode}} · 复制</text>
+  </view>
+  <view class="member-list">
+    <text wx:for="{{members}}" wx:key="openid" class="member-chip {{item.isMe ? 'member-chip-me' : ''}}">
+      {{item.label}}{{item.isMe ? '（我）' : ''}}
+    </text>
+  </view>
+  <view class="text-secondary member-tip">前两位打开小程序的人自动加入，之后想加人要用上面的邀请码。</view>
+</view>
+
+<view class="menu-group">
+  <view class="menu-item" bindtap="goCalendar">
+    <text class="menu-icon">📅</text>
+    <text class="menu-text">做饭日历</text>
+    <text class="menu-arrow">›</text>
+  </view>
+  <view class="menu-item" bindtap="goStats">
+    <text class="menu-icon">📊</text>
+    <text class="menu-text">做饭总结</text>
+    <text class="menu-arrow">›</text>
+  </view>
+  <view class="menu-item" bindtap="goBackup">
+    <text class="menu-icon">💾</text>
+    <text class="menu-text">备份与导入</text>
+    <text class="menu-arrow">›</text>
+  </view>
+  <view class="menu-item" bindtap="manageCategories">
+    <text class="menu-icon">🏷</text>
+    <text class="menu-text">分类管理</text>
+    <text class="menu-arrow">›</text>
+  </view>
+</view>
+
+<view class="menu-group">
+  <view class="menu-item" bindtap="showAbout">
+    <text class="menu-icon">❤️</text>
+    <text class="menu-text">关于小李的食谱</text>
+    <text class="menu-arrow">›</text>
+  </view>
+</view>
+
+<view class="text-secondary" style="text-align:center;padding:40rpx 60rpx;line-height:1.8">
+  两个人的小菜谱本 · 体验版<br />
+  数据存在微信云开发，每天自动备份，也可以手动导出
+</view>

@@ -1,0 +1,108 @@
+.conf-row {
+    display: flex;
+    align-items: center;
+    padding: 22rpx 0;
+    border-bottom: 1rpx solid #f0f2f5;
+}
+
+.conf-row:last-child {
+    border-bottom: none;
+}
+
+.conf-label {
+    width: 150rpx;
+    font-size: 28rpx;
+    color: #4e5969;
+    flex-shrink: 0;
+}
+
+.picker-value {
+    font-size: 30rpx;
+}
+
+.meal-types {
+    display: flex;
+    gap: 16rpx;
+    flex-wrap: wrap;
+}
+
+.meal-type {
+    background: #f5f7fa;
+    color: #4e5969;
+    font-size: 26rpx;
+    padding: 12rpx 32rpx;
+    border-radius: 32rpx;
+}
+
+.meal-on {
+    background: #e8664c;
+    color: #ffffff;
+}
+
+.note-row {
+    align-items: flex-start;
+}
+
+.note-input {
+    flex: 1;
+    background: #f5f7fa;
+    border-radius: 10rpx;
+    padding: 14rpx 20rpx;
+    font-size: 28rpx;
+}
+
+.item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18rpx 0;
+    border-bottom: 1rpx solid #f0f2f5;
+}
+
+.item-row:last-child {
+    border-bottom: none;
+}
+
+.item-name {
+    font-size: 30rpx;
+    flex: 1;
+}
+
+.item-direct {
+    font-size: 22rpx;
+    color: #86909c;
+    background: #f5f7fa;
+    border-radius: 6rpx;
+    padding: 2rpx 10rpx;
+    margin-left: 10rpx;
+}
+
+.count-ctl {
+    display: flex;
+    align-items: center;
+}
+
+.ctl-btn {
+    width: 48rpx;
+    height: 48rpx;
+    line-height: 44rpx;
+    text-align: center;
+    border-radius: 50%;
+    background: #f5f7fa;
+    color: #e8664c;
+    font-size: 32rpx;
+}
+
+.ctl-num {
+    min-width: 60rpx;
+    text-align: center;
+    font-size: 30rpx;
+}
+
+.save-area {
+    padding: 40rpx 32rpx 80rpx;
+}
+
+.save-btn {
+    width: 100%;
+}

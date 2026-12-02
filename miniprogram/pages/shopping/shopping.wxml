@@ -1,0 +1,59 @@
+<view wx:if="{{loading}}" class="page-status">加载中…</view>
+<view wx:elif="{{error}}" class="page-status">
+  <view>加载失败</view>
+  <button class="btn-primary retry" bindtap="refresh">重试</button>
+</view>
+<block wx:else>
+  <view wx:if="{{syncHint}}" class="sync-hint">👥 {{syncHint}}</view>
+  <view class="shop-toolbar">
+    <view class="toolbar-btn" bindtap="rebuild">↻ 按当前点单重算</view>
+    <view class="toolbar-btn" bindtap="copyList">复制清单</view>
+    <view class="toolbar-btn" bindtap="clearChecked">清掉已买</view>
+  </view>
+
+  <view class="shop-summary text-secondary">
+    <text>要买 {{buyCount}} 样</text>
+    <text wx:if="{{pantryCount}}" class="shop-summary-pantry">· 家里有 {{pantryCount}} 样</text>
+  </view>
+
+  <view class="card">
+    <view wx:if="{{items.length === 0}}" class="page-status">
+      <view class="empty-icon">🧺</view>
+      <view>下了点菜单后，清单会按份数自动出现在这里</view>
+    </view>
+
+    <view wx:for="{{buyItems}}" wx:key="idx" wx:for-item="item" class="shop-row">
+      <view class="shop-check {{item.checked ? 'checked' : ''}}" bindtap="toggleCheck" data-i="{{item.idx}}">
+        <text wx:if="{{item.checked}}">✓</text>
+      </view>
+      <view class="shop-name {{item.checked ? 'shop-done' : ''}}">
+        {{item.name}}
+        <text class="shop-amount">{{item.amountLabel}}</text>
+      </view>
+      <view wx:if="{{item.fromDish.length}}" class="shop-from text-secondary">{{item.fromDish[0]}}{{item.fromDish.length > 1 ? ' 等' : ''}}</view>
+      <view class="shop-pantry" catchtap="togglePantry" data-i="{{item.idx}}">家里有</view>
+      <view class="shop-del" catchtap="removeItem" data-i="{{item.idx}}">✕</view>
+    </view>
+  </view>
+
+  <view wx:if="{{pantryItems.length}}" class="card pantry-card">
+    <view class="pantry-head">
+      <text class="pantry-title">家里有，不用买</text>
+      <text class="pantry-sub text-secondary">点「买」放回清单</text>
+    </view>
+    <view wx:for="{{pantryItems}}" wx:key="idx" wx:for-item="item" class="shop-row pantry-row">
+      <view class="shop-name pantry-name">
+        {{item.name}}
+        <text class="shop-amount pantry-amount">{{item.amountLabel}}</text>
+      </view>
+      <view class="shop-pantry shop-pantry-on" catchtap="togglePantry" data-i="{{item.idx}}">买</view>
+      <view class="shop-del" catchtap="removeItem" data-i="{{item.idx}}">✕</view>
+    </view>
+  </view>
+
+  <view class="card add-row">
+    <input class="add-input" placeholder="清单上还缺什么？手动补一条" value="{{newName}}" bindinput="onNewName" />
+    <button class="btn-primary add-btn" bindtap="addItem">加上</button>
+  </view>
+  <view class="bottom-space"></view>
+</block>

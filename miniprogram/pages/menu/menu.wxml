@@ -1,0 +1,75 @@
+<view class="search-bar">
+  <input class="search-input" placeholder="搜菜名或原料，如：土豆" value="{{keyword}}" bindinput="onSearch" confirm-type="search" />
+  <view class="btn-random" bindtap="randomPick">🎲 随便</view>
+  <view class="btn-add-dish" bindtap="goNewDish">+ 记菜</view>
+</view>
+
+<view wx:if="{{syncHint}}" class="sync-hint sync-hint-float">👥 {{syncHint}}</view>
+
+<!-- 想吃清单入口 -->
+<view class="want-bar" bindtap="openWants">
+  <text class="want-bar-icon">🍽</text>
+  <view class="want-bar-text">
+    <text class="want-bar-title">想吃清单</text>
+    <text class="want-bar-sub">{{wantOpenCount ? wantOpenCount + ' 道还没吃' : '记下想吃的，点菜不用问'}}</text>
+  </view>
+  <text class="want-bar-more">看看 ›</text>
+</view>
+
+<scroll-view wx:if="{{allTags.length}}" class="tag-bar" scroll-x enable-flex>
+  <view wx:if="{{activeTag}}" class="tag-pill tag-pill-clear" bindtap="tapTag" data-tag="">× {{activeTag}}</view>
+  <view wx:for="{{allTags}}" wx:key="name" class="tag-pill {{activeTag === item.name ? 'tag-pill-on' : ''}}" bindtap="tapTag" data-tag="{{item.name}}">{{item.name}}<text class="tag-pill-n">{{item.count}}</text></view>
+</scroll-view>
+
+<view wx:if="{{loading}}" class="page-status">加载中…</view>
+<view wx:elif="{{error}}" class="page-status">
+  <view>加载失败</view>
+  <button class="btn-primary retry" bindtap="refresh">重试</button>
+</view>
+<view wx:elif="{{noDish}}" class="page-status">
+  <view class="empty-icon">🍳</view>
+  <view>还没有菜谱，点右上角「记菜」录一道吧</view>
+</view>
+
+<block wx:else>
+  <!-- 左分类 tab + 右菜品卡片 -->
+  <view class="menu-body {{allTags.length ? 'with-tags' : ''}}">
+    <scroll-view class="cat-col" scroll-y>
+      <view class="cat-item {{activeCat === '' ? 'cat-on' : ''}}" bindtap="tapCat" data-cat="">全部</view>
+      <view wx:for="{{categories}}" wx:key="name" class="cat-item {{activeCat === item.name ? 'cat-on' : ''}}" bindtap="tapCat" data-cat="{{item.name}}">{{item.name}}</view>
+    </scroll-view>
+    <scroll-view class="dish-col" scroll-y>
+      <view wx:for="{{shownDishes}}" wx:key="_id" class="dish-card" bindtap="goDish" data-id="{{item._id}}">
+        <image wx:if="{{item.cover}}" class="dish-cover" src="{{item.cover}}" mode="aspectFill" />
+        <view wx:else class="dish-cover dish-cover-empty">🍲</view>
+        <view class="dish-info">
+          <view class="dish-name">{{item.name}}</view>
+          <view class="dish-meta">
+            <text wx:if="{{item.incomplete}}" class="tag tag-warn">待补原料</text>
+            <text class="tag">{{item.category}}</text>
+            <text class="tag">{{item.difficulty}}</text>
+            <text wx:if="{{item.minutes}}" class="tag">{{item.minutes}}分钟</text>
+            <text wx:if="{{item.tags[0]}}" class="tag tag-hot">{{item.tags[0]}}</text>
+            <text wx:if="{{item.tags[1]}}" class="tag tag-hot">{{item.tags[1]}}</text>
+          </view>
+          <view class="dish-sub text-secondary" wx:if="{{item.cookCount}}">做过 {{item.cookCount}} 次 · 上次 {{item.lastChef}}</view>
+          <view class="dish-sub text-secondary" wx:else>还没做过</view>
+        </view>
+        <view class="dish-want" catchtap="wantDish" data-id="{{item._id}}">♡</view>
+        <view class="dish-add" catchtap="addToCart" data-id="{{item._id}}">＋</view>
+      </view>
+      <view wx:if="{{shownDishes.length === 0}}" class="page-status">这个分类还没有菜</view>
+      <view class="list-bottom-space"></view>
+    </scroll-view>
+  </view>
+
+  <!-- 底部共享菜篮栏 -->
+  <view wx:if="{{cartCount > 0}}" class="cart-bar">
+    <view class="cart-info" bindtap="goCart">
+      <view class="cart-badge">{{cartCount}}</view>
+      <text>菜篮里有 {{cartCount}} 份菜</text>
+    </view>
+    <text class="cart-clear" catchtap="clearCart">清空</text>
+    <button class="btn-primary cart-go" bindtap="goOrderConfirm">去下单</button>
+  </view>
+</block>

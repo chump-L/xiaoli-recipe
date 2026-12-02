@@ -1,0 +1,132 @@
+.user-card {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    padding: 40rpx 32rpx;
+    margin-bottom: 20rpx;
+}
+
+.avatar {
+    width: 110rpx;
+    height: 110rpx;
+    line-height: 110rpx;
+    text-align: center;
+    border-radius: 50%;
+    background: #e8664c;
+    color: #ffffff;
+    font-size: 48rpx;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.user-info {
+    flex: 1;
+    margin-left: 26rpx;
+}
+
+.user-name {
+    font-size: 36rpx;
+    font-weight: 700;
+}
+
+.user-edit {
+    font-size: 26rpx;
+    color: #e8664c;
+    border: 2rpx solid #e8664c;
+    border-radius: 30rpx;
+    padding: 10rpx 28rpx;
+}
+
+.menu-group {
+    background: #ffffff;
+    border-radius: 16rpx;
+    margin: 0 24rpx 20rpx;
+    overflow: hidden;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 30rpx 28rpx;
+    border-bottom: 1rpx solid #f0f2f5;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-icon {
+    width: 60rpx;
+    font-size: 34rpx;
+}
+
+.menu-text {
+    flex: 1;
+    font-size: 30rpx;
+}
+
+.menu-arrow {
+    color: #c9cdd4;
+    font-size: 34rpx;
+}
+
+/* ===== 成员与邀请码 ===== */
+.join-card {
+    border: 2rpx solid #fed7aa;
+    background: #fff7ed;
+}
+
+.join-title {
+    font-size: 32rpx;
+    font-weight: 700;
+    margin-bottom: 10rpx;
+}
+
+.join-btn {
+    margin-top: 24rpx;
+}
+
+.member-card {
+    padding-bottom: 18rpx;
+}
+
+.member-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16rpx;
+}
+
+.member-title {
+    font-size: 30rpx;
+    font-weight: 600;
+}
+
+.member-code {
+    font-size: 24rpx;
+    color: #e8664c;
+}
+
+.member-list {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.member-chip {
+    font-size: 26rpx;
+    color: #4e5969;
+    background: #f2f3f5;
+    border-radius: 28rpx;
+    padding: 8rpx 22rpx;
+    margin: 0 16rpx 12rpx 0;
+}
+
+.member-chip-me {
+    color: #e8664c;
+    background: #fdecea;
+}
+
+.member-tip {
+    margin-top: 4rpx;
+    line-height: 1.6;
+}

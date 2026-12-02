@@ -1,0 +1,94 @@
+<view class="stat-head">
+  <view class="scope-tabs">
+    <view class="scope-tab {{scope === 'month' ? 'scope-on' : ''}}" bindtap="switchScope" data-scope="month">按月</view>
+    <view class="scope-tab {{scope === 'year' ? 'scope-on' : ''}}" bindtap="switchScope" data-scope="year">按年</view>
+  </view>
+  <picker wx:if="{{scope === 'month'}}" mode="date" fields="month" value="{{month}}" bindchange="onMonth">
+    <view class="stat-period">{{month}} ▾</view>
+  </picker>
+  <picker wx:else mode="date" fields="year" value="{{year}}" bindchange="onYear">
+    <view class="stat-period">{{year}} 年 ▾</view>
+  </picker>
+</view>
+
+<view wx:if="{{loading}}" class="page-status">统计中…</view>
+<view wx:elif="{{error}}" class="page-status">
+  <view>统计失败了</view>
+  <button class="btn-primary retry" bindtap="retry">重试</button>
+</view>
+<view wx:elif="{{empty}}" class="page-status">
+  <view class="empty-icon">📊</view>
+  <view>这段时间还没有下厨记录</view>
+  <view class="empty-sub">做一顿饭，在点菜单里点「开饭」记一笔，这里就有数据了</view>
+</view>
+
+<block wx:else>
+  <view class="kpi-grid">
+    <view class="kpi">
+      <view class="kpi-num">{{stats.meals}}</view>
+      <view class="kpi-label">顿下厨</view>
+    </view>
+    <view class="kpi">
+      <view class="kpi-num">{{stats.totalDishes}}</view>
+      <view class="kpi-label">道菜上桌</view>
+    </view>
+    <view class="kpi">
+      <view class="kpi-num">{{stats.avgRating || '—'}}</view>
+      <view class="kpi-label">平均评分</view>
+    </view>
+    <view class="kpi">
+      <view class="kpi-num">{{stats.photoCount}}</view>
+      <view class="kpi-label">张照片</view>
+    </view>
+  </view>
+
+  <view class="stat-note text-secondary">
+    {{stats.label}} · 下厨 {{stats.cookDays}} 天 · 做过 {{stats.uniqueDishes}} 种菜
+  </view>
+
+  <view class="card" wx:if="{{stats.topDishes.length}}">
+    <view class="block-title">最常做</view>
+    <view wx:for="{{stats.topDishes}}" wx:key="dishId" class="rank-row">
+      <view class="rank-no">{{index + 1}}</view>
+      <view class="rank-main">
+        <view class="rank-line">
+          <text class="rank-name">{{item.name}}</text>
+          <text class="rank-val">{{item.count}} 次</text>
+        </view>
+        <view class="bar"><view class="bar-fill" style="width: {{item.pct}}%"></view></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{stats.topRated.length}}">
+    <view class="block-title">评分最高</view>
+    <view wx:for="{{stats.topRated}}" wx:key="dishId" class="rate-row">
+      <text class="rate-name">{{item.name}}</text>
+      <text class="rate-star">★ {{item.avgRating}}<text class="rate-count">（{{item.count}} 次）</text></text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{stats.chefs.length > 1}}">
+    <view class="block-title">谁在掌勺</view>
+    <view wx:for="{{stats.chefs}}" wx:key="name" class="rank-row">
+      <view class="chef-name">{{item.name}}</view>
+      <view class="rank-main">
+        <view class="bar"><view class="bar-fill bar-chef" style="width: {{item.pct}}%"></view></view>
+      </view>
+      <text class="rank-val">{{item.count}} 顿</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{stats.categories.length}}">
+    <view class="block-title">都做了些什么</view>
+    <view wx:for="{{stats.categories}}" wx:key="name" class="rank-row">
+      <view class="chef-name">{{item.name}}</view>
+      <view class="rank-main">
+        <view class="bar"><view class="bar-fill bar-cat" style="width: {{item.pct}}%"></view></view>
+      </view>
+      <text class="rank-val">{{item.count}} 道</text>
+    </view>
+  </view>
+
+  <view class="bottom-space"></view>
+</block>

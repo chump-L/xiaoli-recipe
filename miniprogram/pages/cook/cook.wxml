@@ -1,0 +1,56 @@
+<view wx:if="{{loading}}" class="page-status">加载中…</view>
+<view wx:elif="{{dishes.length === 0}}" class="page-status">没有可做的菜</view>
+<block wx:else>
+  <!-- 备菜提醒 -->
+  <view wx:if="{{showPrep}}" class="prep-mask" bindtap="closePrep">
+    <view class="prep-panel" catchtap="">
+      <view class="prep-title">先备菜 ⏳</view>
+      <view class="text-secondary" style="margin-bottom:16rpx">用时长的先做，能腌的先腌、该泡的先泡：</view>
+      <view wx:for="{{prepList}}" wx:key="index" class="prep-row">
+        <text class="prep-dish">{{item.dishName}}</text>
+        <text class="prep-step">第 {{item.stepNo + 1}} 步 · {{item.text}}</text>
+      </view>
+      <button class="btn-primary prep-go" bindtap="closePrep">备好了，开做</button>
+    </view>
+  </view>
+
+  <!-- 顶部：多菜切换 + 计时器 -->
+  <view class="cook-top">
+    <scroll-view scroll-x class="cook-tabs">
+      <view wx:for="{{dishes}}" wx:key="id" class="cook-tab {{curIndex === index ? 'cook-tab-on' : ''}}" bindtap="switchDish" data-i="{{index}}">
+        {{item.name}}
+        <text wx:if="{{item.cur >= item.steps.length}}" class="cook-tab-done">✓</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 计时器条 -->
+  <view wx:if="{{timerChips.length > 0}}" class="timer-bar">
+    <view wx:for="{{timerChips}}" wx:key="key" class="timer-chip {{item.remain <= 10 ? 'timer-urgent' : ''}}">
+      ⏱ {{item.dishName}} 第{{item.stepNo + 1}}步 {{item.remainText}}
+    </view>
+  </view>
+
+  <!-- 一步一屏 -->
+  <view class="cook-stage">
+    <block wx:if="{{cur && cur.cur < cur.steps.length}}">
+      <view class="cook-step-no">第 {{cur.cur + 1}} / {{cur.steps.length}} 步</view>
+      <view class="cook-step-text">{{cur.steps[cur.cur].text}}</view>
+      <image wx:if="{{cur.steps[cur.cur].img}}" class="cook-step-img" src="{{cur.steps[cur.cur].img}}" mode="aspectFit" />
+      <view wx:if="{{curStepMinutes}}" class="cook-timer-btn" bindtap="startTimer">⏱ 计时 {{curStepMinutes}} 分钟</view>
+      <view class="cook-ing text-secondary" wx:if="{{curIndex === 0}}">主料：{{cur.ingSummary}}</view>
+    </block>
+    <block wx:else>
+      <view class="cook-step-no">🎉</view>
+      <view class="cook-step-text">「{{cur.name}}」做完啦</view>
+    </block>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="cook-ops">
+    <view class="cook-op" bindtap="prevStep">上一步</view>
+    <view class="cook-op" bindtap="restartTimer">重计</view>
+    <view class="cook-op cook-op-main" bindtap="nextStep">{{cur && cur.cur >= cur.steps.length ? '已完成' : '下一步'}}</view>
+    <view class="cook-op cook-op-done" bindtap="finishCook">开饭</view>
+  </view>
+</block>

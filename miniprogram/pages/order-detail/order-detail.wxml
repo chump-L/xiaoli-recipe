@@ -1,0 +1,54 @@
+<view wx:if="{{loading}}" class="page-status">加载中…</view>
+<block wx:elif="{{order}}">
+  <view class="card">
+    <view class="od-head">
+      <text class="od-seq"># {{order.seq}}</text>
+      <text class="od-status">{{order.status}}</text>
+    </view>
+    <view class="od-info">{{order.mealDate}} · {{order.mealType}}</view>
+    <view wx:if="{{order.note}}" class="od-note">📝 {{order.note}}</view>
+    <view class="od-people text-secondary">{{orderedByName}} 点的单 · 掌勺：{{chefName}}</view>
+  </view>
+
+  <view class="section-title">菜单</view>
+  <view class="card">
+    <view wx:for="{{dishes}}" wx:key="dishId" class="od-dish-row">
+      <text class="od-dish-name">{{item.name}}</text>
+      <text class="od-dish-count">× {{item.count}}</text>
+      <view wx:if="{{isActive && adding}}" class="od-dish-del" catchtap="addOne" data-id="{{item.dishId}}">＋1</view>
+    </view>
+  </view>
+
+  <view class="od-share-row">
+    <button class="od-share-btn" open-type="share">📤 发给家人看看</button>
+  </view>
+
+  <!-- 进行中操作区 -->
+  <block wx:if="{{isActive}}">
+    <view class="op-grid">
+      <view class="op-item" bindtap="toggleAdd">{{adding ? '收起加菜' : '加菜'}}</view>
+      <view class="op-item" bindtap="showEdit">改一改</view>
+      <view class="op-item" bindtap="startCook">开始做</view>
+      <view class="op-item op-close" bindtap="closeOrder">开饭</view>
+    </view>
+
+    <!-- 加菜面板：列出全部菜谱 -->
+    <view wx:if="{{adding}}" class="card">
+      <view class="text-secondary" style="margin-bottom:12rpx">点菜名就往这单里加一道：</view>
+      <view wx:for="{{allDishes}}" wx:key="_id" class="add-candidate" bindtap="addDish" data-id="{{item._id}}">{{item.name}}</view>
+      <view wx:if="{{allDishes.length === 0}}" class="text-secondary">菜谱还是空的</view>
+    </view>
+
+    <view class="save-area">
+      <button class="btn-danger save-btn" bindtap="cancelOrder">撤单</button>
+    </view>
+  </block>
+
+  <!-- 已开饭：补打卡入口（打过卡就不再重复引导） -->
+  <block wx:else>
+    <view class="save-area">
+      <button wx:if="{{!checkedIn}}" class="btn-ghost save-btn" bindtap="goCheckin">补一次开饭打卡</button>
+      <button wx:else class="btn-ghost save-btn" disabled>这单已经打过卡了 ✓</button>
+    </view>
+  </block>
+</block>

@@ -1,0 +1,57 @@
+<view class="want-hero">
+  <view class="want-hero-title">想吃点什么</view>
+  <view class="want-hero-sub">记下来，下次点菜不用互相问</view>
+</view>
+
+<view class="want-input-row">
+  <input class="want-input" placeholder="写个菜名，比如：酸菜鱼" value="{{name}}" bindinput="onName" confirm-type="done" bindconfirm="add" />
+  <view class="want-add-btn {{submitting ? 'want-add-btn-off' : ''}}" bindtap="add">记下</view>
+</view>
+
+<view wx:if="{{loading}}" class="page-status">加载中…</view>
+<view wx:elif="{{error}}" class="page-status">
+  <view>加载失败</view>
+  <button class="btn-primary retry" bindtap="load">重试</button>
+</view>
+
+<block wx:else>
+  <view wx:if="{{items.length === 0}}" class="page-status">
+    <view class="empty-icon">🍜</view>
+    <view>还没有想吃的，上面写一个吧</view>
+    <button class="btn-ghost retry" bindtap="goMenu">去菜单挑挑</button>
+  </view>
+
+  <block wx:else>
+    <view class="want-group-title" wx:if="{{openCount}}">想吃 · {{openCount}}</view>
+    <view class="want-list">
+      <block wx:for="{{items}}" wx:key="id">
+        <view wx:if="{{!item.done}}" class="want-row">
+          <view class="want-check" catchtap="toggle" data-i="{{index}}"></view>
+          <view class="want-main">
+            <view class="want-name">{{item.name}}</view>
+            <view class="want-by">{{item.byName}} 想吃</view>
+          </view>
+          <view wx:if="{{item.dishId}}" class="want-act" catchtap="toCart" data-i="{{index}}">加菜篮</view>
+          <view class="want-del" catchtap="remove" data-i="{{index}}">×</view>
+        </view>
+      </block>
+    </view>
+
+    <view wx:if="{{doneCount}}" class="want-done-block">
+      <view class="want-group-title">吃过了 · {{doneCount}}</view>
+      <view class="want-list">
+        <block wx:for="{{items}}" wx:key="id">
+          <view wx:if="{{item.done}}" class="want-row want-row-done">
+            <view class="want-check want-check-on" catchtap="toggle" data-i="{{index}}"></view>
+            <view class="want-main">
+              <view class="want-name">{{item.name}}</view>
+              <view class="want-by">{{item.byName}} 记的</view>
+            </view>
+            <view class="want-del" catchtap="remove" data-i="{{index}}">×</view>
+          </view>
+        </block>
+      </view>
+      <view class="want-clear-done" bindtap="clearDone">清掉已吃</view>
+    </view>
+  </block>
+</block>

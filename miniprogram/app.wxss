@@ -1,0 +1,90 @@
+page {
+    min-height: 100%;
+    background: #f5f7fa;
+    color: #1f2329;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+
+button {
+    border-radius: 12rpx;
+}
+
+/* ===== 全局通用 ===== */
+.card {
+    background: #ffffff;
+    border-radius: 16rpx;
+    padding: 24rpx;
+    margin: 16rpx 24rpx;
+}
+
+.btn-primary {
+    background: #e8664c;
+    color: #ffffff;
+    border-radius: 44rpx;
+    font-size: 30rpx;
+}
+
+.btn-primary[disabled] {
+    background: #f3b7ab;
+    color: #ffffff;
+}
+
+.btn-ghost {
+    background: #ffffff;
+    color: #e8664c;
+    border: 2rpx solid #e8664c;
+    border-radius: 44rpx;
+    font-size: 30rpx;
+}
+
+.btn-danger {
+    background: #ffffff;
+    color: #d93025;
+    border: 2rpx solid #d93025;
+    border-radius: 44rpx;
+    font-size: 30rpx;
+}
+
+.text-secondary {
+    color: #86909c;
+    font-size: 26rpx;
+}
+
+.page-status {
+    padding: 120rpx 40rpx;
+    text-align: center;
+    color: #86909c;
+    font-size: 28rpx;
+}
+
+.page-status .retry {
+    margin-top: 24rpx;
+}
+
+.section-title {
+    font-size: 32rpx;
+    font-weight: 600;
+    margin: 24rpx 24rpx 8rpx;
+}
+
+/* 协作同步提示条：家人刚改了共享数据时短暂出现 */
+.sync-hint {
+    margin: 16rpx 24rpx 0;
+    padding: 14rpx 22rpx;
+    background: #eef8f6;
+    color: #2f9e8f;
+    font-size: 24rpx;
+    border-radius: 12rpx;
+    animation: sync-in 0.2s ease-out;
+}
+
+@keyframes sync-in {
+    from {
+        opacity: 0;
+        transform: translateY(-8rpx);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

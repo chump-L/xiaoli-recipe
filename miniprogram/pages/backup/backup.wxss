@@ -1,0 +1,35 @@
+.bk-title {
+    font-size: 34rpx;
+    font-weight: 700;
+    margin-bottom: 16rpx;
+}
+
+.import-area {
+    width: 100%;
+    min-height: 300rpx;
+    background: #f5f7fa;
+    border-radius: 12rpx;
+    padding: 20rpx;
+    font-size: 24rpx;
+    box-sizing: border-box;
+}
+
+.auto-list {
+    margin-bottom: 16rpx;
+}
+
+.auto-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14rpx 0;
+    border-bottom: 1rpx solid #f2f3f5;
+}
+
+.auto-date {
+    font-size: 28rpx;
+}
+
+.auto-size {
+    font-size: 24rpx;
+}

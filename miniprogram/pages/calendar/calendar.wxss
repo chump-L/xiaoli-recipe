@@ -1,0 +1,83 @@
+.cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24rpx 32rpx 8rpx;
+}
+
+.cal-month {
+    font-size: 36rpx;
+    font-weight: 700;
+    color: #e8664c;
+}
+
+.log-card {
+    margin-top: 16rpx;
+}
+
+.log-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12rpx;
+}
+
+.log-date {
+    font-size: 30rpx;
+    font-weight: 600;
+}
+
+.log-dish {
+    display: flex;
+    align-items: center;
+    padding: 8rpx 0;
+    font-size: 28rpx;
+    flex-wrap: wrap;
+}
+
+.log-name {
+    font-weight: 600;
+    margin-right: 16rpx;
+}
+
+.log-stars {
+    color: #f7ba2a;
+    margin-right: 16rpx;
+}
+
+.log-note {
+    color: #86909c;
+    font-size: 24rpx;
+}
+
+.log-photos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12rpx;
+    margin-top: 14rpx;
+}
+
+.log-photo {
+    width: 140rpx;
+    height: 140rpx;
+    border-radius: 10rpx;
+}
+
+.cal-right {
+    display: flex;
+    align-items: center;
+}
+
+.cal-go {
+    margin-left: 18rpx;
+    font-size: 26rpx;
+    color: #e8664c;
+    background: #fdece8;
+    border-radius: 999rpx;
+    padding: 8rpx 20rpx;
+}
+
+.log-note-all {
+    margin: 4rpx 0 10rpx;
+    font-size: 26rpx;
+    color: #4e5969;
+}

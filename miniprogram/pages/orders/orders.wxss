@@ -1,0 +1,75 @@
+.order-card {
+    position: relative;
+}
+
+.order-closed {
+    opacity: 0.85;
+}
+
+.order-head {
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+}
+
+.order-seq {
+    font-size: 32rpx;
+    font-weight: 700;
+    color: #e8664c;
+}
+
+.order-meal {
+    font-size: 28rpx;
+    color: #4e5969;
+    flex: 1;
+}
+
+.order-status {
+    font-size: 24rpx;
+    padding: 6rpx 18rpx;
+    border-radius: 8rpx;
+}
+
+.status-active {
+    background: #fdf0ed;
+    color: #e8664c;
+}
+
+.status-closed {
+    background: #f5f7fa;
+    color: #86909c;
+}
+
+.order-dishes {
+    margin-top: 14rpx;
+    font-size: 30rpx;
+    line-height: 1.6;
+}
+
+.order-note {
+    margin-top: 10rpx;
+    font-size: 26rpx;
+    color: #b8830f;
+    background: #fffbe6;
+    border-radius: 8rpx;
+    padding: 10rpx 16rpx;
+}
+
+.order-people {
+    margin-top: 12rpx;
+}
+
+.order-again {
+    position: absolute;
+    right: 24rpx;
+    bottom: 24rpx;
+    font-size: 24rpx;
+    color: #e8664c;
+    border: 2rpx solid #e8664c;
+    border-radius: 26rpx;
+    padding: 8rpx 22rpx;
+}
+
+.bottom-space {
+    height: 60rpx;
+}

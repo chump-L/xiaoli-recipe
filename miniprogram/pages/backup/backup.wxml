@@ -1,0 +1,37 @@
+<view class="card">
+  <view class="bk-title">云端自动备份</view>
+  <view class="text-secondary" style="margin-bottom:16rpx">
+    每天凌晨 4 点自动打包一次，只保留最近 7 份。云开发欠费或误删时能从这里捞回来。
+  </view>
+  <view wx:if="{{autoList.length}}" class="auto-list">
+    <view wx:for="{{autoList}}" wx:key="date" class="auto-row">
+      <text class="auto-date">{{item.date}}</text>
+      <text class="auto-size text-secondary">{{item.sizeLabel}}</text>
+    </view>
+  </view>
+  <view wx:else class="text-secondary" style="margin-bottom:16rpx">还没有自动备份，明早 4 点会跑第一次，也可以现在手动跑一次。</view>
+  <button class="btn-ghost" bindtap="runAuto" disabled="{{autoing}}">
+    {{autoing ? '备份中…' : '立即备份一次'}}
+  </button>
+</view>
+
+<view class="card">
+  <view class="bk-title">导出备份</view>
+  <view class="text-secondary" style="margin-bottom:20rpx">
+    把全部菜谱、点菜单、做菜记录导出成一个 JSON 文件，发给自己的微信存档。
+  </view>
+  <button class="btn-primary" bindtap="exportData" disabled="{{exporting}}">
+    {{exporting ? '打包中…' : '导出全部数据'}}
+  </button>
+</view>
+
+<view class="card">
+  <view class="bk-title">从备份导入</view>
+  <view class="text-secondary" style="margin-bottom:16rpx">
+    粘贴备份 JSON 内容（同名菜会跳过，不会重复）。
+  </view>
+  <textarea class="import-area" placeholder="把备份 JSON 粘到这里…" value="{{importText}}" bindinput="onImportText" />
+  <button class="btn-ghost" style="margin-top:20rpx" bindtap="importData" disabled="{{importing || !importText}}">
+    {{importing ? '导入中…' : '开始导入'}}
+  </button>
+</view>

@@ -1,0 +1,54 @@
+<view wx:if="{{loading}}" class="page-status">加载中…</view>
+<block wx:else>
+  <view wx:if="{{alreadyLogged}}" class="card already-card">
+    <view class="already-title">这单已经打过卡了 ✓</view>
+    <view class="text-secondary" wx:if="{{orderSeq}}">点菜单 # {{orderSeq}} 的记录已经写进下厨日历，不用再记一次。</view>
+    <view class="text-secondary" wx:else>这条下厨记录已经存在，不用再记一次。</view>
+  </view>
+  <view class="section-title">这顿做了什么</view>
+  <view class="card">
+    <view wx:for="{{items}}" wx:key="dishId" class="rate-row">
+      <view class="rate-name">{{item.name}}<text wx:if="{{item.count > 1}}" class="rate-count">×{{item.count}}</text></view>
+      <view class="stars">
+        <text wx:for="{{[1,2,3,4,5]}}" wx:for-item="s" wx:for-index="si" wx:key="*this" class="star {{s <= item.rating ? 'star-on' : ''}}" bindtap="rate" data-i="{{index}}" data-s="{{s}}">★</text>
+      </view>
+      <input class="rate-note" placeholder="这道的心得?" value="{{item.note}}" bindinput="onItemNote" data-i="{{index}}" />
+    </view>
+    <view wx:if="{{items.length === 0}}" class="text-secondary">从点菜单进来会自动带上菜，或从菜谱详情页打卡单道菜</view>
+  </view>
+
+  <view class="section-title">成品照</view>
+  <view class="card photo-card">
+    <view wx:for="{{photos}}" wx:key="*this" class="photo-item">
+      <image class="photo-img" src="{{item}}" mode="aspectFill" data-i="{{index}}" bindtap="removePhoto" />
+    </view>
+    <view wx:if="{{photos.length < 9}}" class="photo-add" bindtap="addPhoto">＋ 拍整桌</view>
+  </view>
+
+  <view class="section-title">这一顿</view>
+  <view class="card">
+    <view class="conf-row">
+      <text class="conf-label">哪天吃的</text>
+      <picker mode="date" value="{{cookDate}}" bindchange="onDate">
+        <view class="picker-value">{{cookDate}}</view>
+      </picker>
+    </view>
+    <view class="conf-row">
+      <text class="conf-label">谁掌勺</text>
+      <view class="meal-types">
+        <view wx:for="{{chefOptions}}" wx:key="openid" class="meal-type {{chef === item.openid ? 'meal-on' : ''}}" bindtap="tapChef" data-o="{{item.openid}}">{{item.label}}</view>
+      </view>
+    </view>
+    <view class="conf-row note-row">
+      <text class="conf-label">一句心得</text>
+      <input class="note-input" placeholder="这顿整体怎么样？" value="{{note}}" bindinput="onNote" />
+    </view>
+  </view>
+
+  <view class="save-area">
+    <button wx:if="{{alreadyLogged}}" class="btn-ghost save-btn" bindtap="goOrders">去看看记录</button>
+    <button wx:else class="btn-primary save-btn" disabled="{{items.length === 0 || submitting}}" bindtap="submit">
+      {{submitting ? '记录中…' : '记上这一顿'}}
+    </button>
+  </view>
+</block>

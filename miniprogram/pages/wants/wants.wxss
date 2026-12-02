@@ -1,0 +1,136 @@
+page {
+    background: #f5f7fa;
+}
+
+.want-hero {
+    padding: 32rpx 32rpx 12rpx;
+}
+
+.want-hero-title {
+    font-size: 40rpx;
+    font-weight: 700;
+    color: #1f2329;
+}
+
+.want-hero-sub {
+    margin-top: 8rpx;
+    font-size: 26rpx;
+    color: #8a919f;
+}
+
+.want-input-row {
+    display: flex;
+    align-items: center;
+    padding: 16rpx 24rpx 24rpx;
+}
+
+.want-input {
+    flex: 1;
+    background: #ffffff;
+    border-radius: 36rpx;
+    padding: 18rpx 28rpx;
+    font-size: 28rpx;
+}
+
+.want-add-btn {
+    margin-left: 16rpx;
+    padding: 18rpx 32rpx;
+    background: #e8664c;
+    color: #ffffff;
+    border-radius: 36rpx;
+    font-size: 28rpx;
+    font-weight: 600;
+}
+
+.want-add-btn-off {
+    opacity: 0.6;
+}
+
+.want-group-title {
+    padding: 12rpx 32rpx;
+    font-size: 24rpx;
+    color: #8a919f;
+}
+
+.want-list {
+    margin: 0 24rpx;
+    background: #ffffff;
+    border-radius: 16rpx;
+    padding: 0 24rpx;
+}
+
+.want-row {
+    display: flex;
+    align-items: center;
+    padding: 22rpx 0;
+    border-bottom: 1rpx solid #f2f3f5;
+}
+
+.want-row:last-child {
+    border-bottom: none;
+}
+
+.want-row-done .want-name {
+    color: #a8adb8;
+    text-decoration: line-through;
+}
+
+.want-check {
+    width: 44rpx;
+    height: 44rpx;
+    border-radius: 50%;
+    border: 2rpx solid #d5d9e0;
+    margin-right: 20rpx;
+    flex-shrink: 0;
+}
+
+.want-check-on {
+    background: #e8664c;
+    border-color: #e8664c;
+}
+
+.want-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.want-name {
+    font-size: 30rpx;
+    color: #1f2329;
+}
+
+.want-by {
+    font-size: 22rpx;
+    color: #9aa0a6;
+    margin-top: 4rpx;
+}
+
+.want-act {
+    font-size: 24rpx;
+    color: #e8664c;
+    padding: 8rpx 18rpx;
+    background: #fff1ec;
+    border-radius: 24rpx;
+    margin-right: 12rpx;
+}
+
+.want-del {
+    width: 48rpx;
+    text-align: center;
+    font-size: 34rpx;
+    color: #c2c7d0;
+}
+
+.want-done-block {
+    margin-top: 8rpx;
+}
+
+.want-clear-done {
+    margin: 12rpx 24rpx 40rpx;
+    text-align: center;
+    font-size: 26rpx;
+    color: #8a919f;
+    background: #ffffff;
+    border-radius: 16rpx;
+    padding: 22rpx 0;
+}

@@ -1,0 +1,189 @@
+.cook-top {
+    background: #ffffff;
+}
+
+.cook-tabs {
+    white-space: nowrap;
+    padding: 16rpx 16rpx 0;
+}
+
+.cook-tab {
+    display: inline-block;
+    padding: 16rpx 30rpx;
+    font-size: 28rpx;
+    color: #4e5969;
+    background: #f5f7fa;
+    border-radius: 36rpx 36rpx 0 0;
+    margin-right: 10rpx;
+}
+
+.cook-tab-on {
+    background: #e8664c;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.cook-tab-done {
+    font-size: 22rpx;
+    margin-left: 6rpx;
+}
+
+.timer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12rpx;
+    padding: 16rpx 24rpx;
+    background: #fff7f5;
+}
+
+.timer-chip {
+    background: #ffffff;
+    color: #e8664c;
+    font-size: 26rpx;
+    border-radius: 30rpx;
+    padding: 10rpx 24rpx;
+    border: 2rpx solid #e8664c;
+}
+
+.timer-urgent {
+    background: #e8664c;
+    color: #ffffff;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: 0.6;
+    }
+}
+
+.cook-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60rpx 48rpx;
+    min-height: 55vh;
+}
+
+.cook-step-no {
+    font-size: 34rpx;
+    color: #e8664c;
+    font-weight: 700;
+    margin-bottom: 30rpx;
+}
+
+.cook-step-text {
+    font-size: 52rpx;
+    line-height: 1.7;
+    text-align: center;
+    font-weight: 600;
+}
+
+.cook-step-img {
+    width: 100%;
+    height: 400rpx;
+    border-radius: 16rpx;
+    margin-top: 32rpx;
+}
+
+.cook-timer-btn {
+    margin-top: 48rpx;
+    background: #ffffff;
+    color: #e8664c;
+    border: 3rpx solid #e8664c;
+    font-size: 34rpx;
+    padding: 20rpx 60rpx;
+    border-radius: 48rpx;
+    font-weight: 600;
+}
+
+.cook-ing {
+    margin-top: 40rpx;
+    text-align: center;
+}
+
+.cook-ops {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    gap: 2rpx;
+    background: #ffffff;
+    padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+}
+
+.cook-op {
+    flex: 1;
+    text-align: center;
+    background: #f5f7fa;
+    color: #4e5969;
+    border-radius: 44rpx;
+    padding: 22rpx 0;
+    font-size: 30rpx;
+    margin-right: 14rpx;
+}
+
+.cook-op-main {
+    background: #e8664c;
+    color: #ffffff;
+}
+
+.cook-op-done {
+    background: #00b578;
+    color: #ffffff;
+    margin-right: 0;
+}
+
+.prep-mask {
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.prep-panel {
+    width: 84%;
+    background: #ffffff;
+    border-radius: 24rpx;
+    padding: 36rpx;
+}
+
+.prep-title {
+    font-size: 36rpx;
+    font-weight: 700;
+    margin-bottom: 16rpx;
+}
+
+.prep-row {
+    padding: 14rpx 0;
+    border-bottom: 1rpx solid #f0f2f5;
+}
+
+.prep-row:last-child {
+    border-bottom: none;
+}
+
+.prep-dish {
+    font-size: 26rpx;
+    color: #e8664c;
+    font-weight: 600;
+    margin-right: 14rpx;
+}
+
+.prep-step {
+    font-size: 26rpx;
+    color: #4e5969;
+}
+
+.prep-go {
+    margin-top: 28rpx;
+    width: 100%;
+}

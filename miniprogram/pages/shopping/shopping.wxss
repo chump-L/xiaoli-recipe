@@ -1,0 +1,153 @@
+.shop-toolbar {
+    display: flex;
+    gap: 16rpx;
+    padding: 20rpx 24rpx 0;
+}
+
+.toolbar-btn {
+    flex: 1;
+    text-align: center;
+    background: #ffffff;
+    border-radius: 12rpx;
+    padding: 16rpx 0;
+    font-size: 26rpx;
+    color: #4e5969;
+}
+
+.shop-row {
+    display: flex;
+    align-items: center;
+    padding: 18rpx 0;
+    border-bottom: 1rpx solid #f0f2f5;
+}
+
+.shop-row:last-child {
+    border-bottom: none;
+}
+
+.shop-check {
+    width: 44rpx;
+    height: 44rpx;
+    border-radius: 50%;
+    border: 3rpx solid #c9cdd4;
+    color: #ffffff;
+    text-align: center;
+    line-height: 40rpx;
+    font-size: 26rpx;
+    flex-shrink: 0;
+    margin-right: 20rpx;
+}
+
+.checked {
+    background: #00b578;
+    border-color: #00b578;
+}
+
+.shop-name {
+    flex: 1;
+    font-size: 30rpx;
+}
+
+.shop-done {
+    color: #c9cdd4;
+    text-decoration: line-through;
+}
+
+.shop-amount {
+    font-size: 26rpx;
+    color: #e8664c;
+    margin-left: 12rpx;
+}
+
+.shop-from {
+    font-size: 22rpx;
+    background: #f5f7fa;
+    border-radius: 6rpx;
+    padding: 4rpx 12rpx;
+    margin-right: 14rpx;
+}
+
+.shop-del {
+    color: #c9cdd4;
+    font-size: 30rpx;
+    padding: 6rpx 10rpx;
+}
+
+.add-row {
+    display: flex;
+    align-items: center;
+}
+
+.add-input {
+    flex: 1;
+    background: #f5f7fa;
+    border-radius: 10rpx;
+    padding: 14rpx 20rpx;
+    font-size: 28rpx;
+}
+
+.add-btn {
+    width: 140rpx;
+    margin-left: 16rpx;
+    font-size: 26rpx;
+}
+
+.bottom-space {
+    height: 60rpx;
+}
+
+/* 家里有（常备/库存） */
+.shop-summary {
+    padding: 18rpx 28rpx 0;
+    font-size: 24rpx;
+}
+.shop-summary-pantry {
+    margin-left: 12rpx;
+    color: #2f9e8f;
+}
+.shop-pantry {
+    font-size: 22rpx;
+    color: #86909c;
+    border: 1rpx solid #e5e6eb;
+    border-radius: 999rpx;
+    padding: 6rpx 16rpx;
+    margin-right: 12rpx;
+    flex-shrink: 0;
+}
+.shop-pantry-on {
+    color: #2f9e8f;
+    border-color: #a9d6cf;
+    background: #eef8f6;
+}
+.pantry-card {
+    background: #fbfcfd;
+}
+.pantry-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 8rpx;
+}
+.pantry-title {
+    font-size: 26rpx;
+    color: #4e5969;
+    font-weight: 600;
+}
+.pantry-sub {
+    font-size: 22rpx;
+}
+.pantry-row {
+    padding: 14rpx 0;
+}
+.pantry-name {
+    color: #86909c;
+}
+.pantry-amount {
+    color: #a9aeb8;
+}
+.shop-name {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}

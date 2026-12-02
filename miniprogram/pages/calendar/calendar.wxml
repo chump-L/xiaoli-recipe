@@ -1,0 +1,33 @@
+<view class="cal-head">
+  <picker mode="date" fields="month" value="{{month}}" bindchange="onMonth">
+    <view class="cal-month">{{month}} ▾</view>
+  </picker>
+  <view class="cal-right">
+    <text class="cal-stat text-secondary">这个月做了 {{logs.length}} 顿</text>
+    <view class="cal-go" bindtap="goStats">总结 ›</view>
+  </view>
+</view>
+
+<view wx:if="{{loading}}" class="page-status">加载中…</view>
+<view wx:elif="{{logs.length === 0}}" class="page-status">
+  <view class="empty-icon">📅</view>
+  <view>这个月还没有下厨记录</view>
+</view>
+<block wx:else>
+  <view wx:for="{{logs}}" wx:key="_id" class="card log-card">
+    <view class="log-head">
+      <text class="log-date">{{item.cookDate}}</text>
+      <text class="log-chef text-secondary">掌勺：{{item.chefName}}</text>
+    </view>
+    <view wx:if="{{item.note}}" class="log-note log-note-all">📝 {{item.note}}</view>
+    <view wx:for="{{item.rows}}" wx:for-item="row" wx:key="index" class="log-dish">
+      <text class="log-name">{{row.name}}</text>
+      <text class="log-stars">{{row.stars}}</text>
+      <text wx:if="{{row.note}}" class="log-note">“{{row.note}}”</text>
+    </view>
+    <view wx:if="{{item.photos.length}}" class="log-photos">
+      <image wx:for="{{item.photos}}" wx:for-item="p" wx:key="*this" class="log-photo" src="{{p}}" mode="aspectFill" />
+    </view>
+    <view wx:if="{{item.orderSeq}}" class="text-secondary">来自点菜单 # {{item.orderSeq}}</view>
+  </view>
+</block>

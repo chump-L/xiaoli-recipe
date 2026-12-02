@@ -1,0 +1,56 @@
+<view wx:if="{{loading}}" class="page-status">加载中…</view>
+<view wx:elif="{{error}}" class="page-status">
+  <view>加载失败</view>
+  <button class="btn-primary retry" bindtap="reload">重试</button>
+</view>
+<block wx:elif="{{dish}}">
+  <image wx:if="{{dish.cover}}" class="detail-cover" src="{{dish.cover}}" mode="aspectFill" />
+  <view class="card">
+    <view class="detail-name">{{dish.name}}</view>
+    <view class="detail-meta">
+      <text class="tag">{{dish.category}}</text>
+      <text class="tag">难度 {{dish.difficulty}}</text>
+      <text wx:if="{{dish.minutes}}" class="tag">约 {{dish.minutes}} 分钟</text>
+      <text class="tag">录制：{{creatorName}}</text>
+      <text wx:for="{{dish.tags}}" wx:key="*this" class="tag tag-hot">{{item}}</text>
+    </view>
+    <view class="detail-actions">
+      <button class="btn-primary act" bindtap="startCook">开始做</button>
+      <button class="btn-ghost act" bindtap="goEdit">编辑</button>
+      <button class="btn-danger act" bindtap="remove">删除</button>
+    </view>
+  </view>
+
+  <view wx:if="{{noIngredients}}" class="detail-warn" bindtap="goEdit">
+    <text>⚠️ 还没填原料，买菜清单不会带出材料</text>
+    <text class="detail-warn-go">去补全 ›</text>
+  </view>
+
+  <view class="section-title">原料</view>
+  <view class="card ing-cols">
+    <view class="ing-col" wx:for="{{ingGroups}}" wx:key="key" wx:for-item="group">
+      <view class="ing-title">{{group.label}}</view>
+      <view wx:if="{{group.rows.length === 0}}" class="text-secondary ing-none">—</view>
+      <view wx:for="{{group.rows}}" wx:key="index" class="ing-row">
+        <text class="ing-name">{{item.name}}</text>
+        <text class="ing-amount">{{item.amount || '适量'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-title">做法</view>
+  <view class="card">
+    <view wx:for="{{dish.steps}}" wx:key="index" class="step-row">
+      <view class="step-no">{{index + 1}}</view>
+      <view class="step-body">
+        <view class="step-text">{{item.text}}</view>
+        <view wx:if="{{item.minutes}}" class="step-timer text-secondary">⏱ 这步约 {{item.minutes}} 分钟</view>
+      </view>
+      <image wx:if="{{item.img}}" class="step-img" src="{{item.img}}" mode="aspectFill" />
+    </view>
+  </view>
+
+  <view wx:if="{{dish.tips}}" class="section-title">小贴士</view>
+  <view wx:if="{{dish.tips}}" class="card tips">{{dish.tips}}</view>
+  <view class="bottom-space"></view>
+</block>

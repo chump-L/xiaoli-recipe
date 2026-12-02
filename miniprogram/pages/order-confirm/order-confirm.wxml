@@ -1,0 +1,55 @@
+<view wx:if="{{loading}}" class="page-status">加载中…</view>
+<block wx:else>
+  <view class="section-title">菜单（{{items.length}} 道菜）</view>
+  <view class="card">
+    <view wx:if="{{items.length === 0}}" class="text-secondary">菜篮是空的，去菜单页加几道菜吧</view>
+    <view wx:for="{{items}}" wx:key="dishId" class="item-row">
+      <view class="item-name">
+        {{item.name}}
+        <text wx:if="{{item.fromCart === false}}" class="item-direct">详情页直做</text>
+      </view>
+      <view class="count-ctl" wx:if="{{item.fromCart}}">
+        <view class="ctl-btn" catchtap="dec" data-i="{{index}}">−</view>
+        <text class="ctl-num">{{item.count}}</text>
+        <view class="ctl-btn" catchtap="inc" data-i="{{index}}">＋</view>
+      </view>
+      <text wx:else class="ctl-num">× {{item.count}}</text>
+    </view>
+  </view>
+
+  <view class="section-title">这顿饭安排</view>
+  <view class="card">
+    <view class="conf-row">
+      <text class="conf-label">哪天</text>
+      <picker mode="date" value="{{mealDate}}" bindchange="onDate">
+        <view class="picker-value">{{mealDate}} {{weekLabel}}</view>
+      </picker>
+    </view>
+    <view class="conf-row">
+      <text class="conf-label">哪顿</text>
+      <view class="meal-types">
+        <view wx:for="{{mealTypes}}" wx:key="*this" class="meal-type {{mealType === item ? 'meal-on' : ''}}" bindtap="tapMeal" data-t="{{item}}">{{item}}</view>
+      </view>
+    </view>
+    <view class="conf-row">
+      <text class="conf-label">谁点的</text>
+      <view class="picker-value">{{orderedByName}}</view>
+    </view>
+    <view class="conf-row">
+      <text class="conf-label">谁掌勺</text>
+      <view class="meal-types">
+        <view wx:for="{{chefOptions}}" wx:key="openid" class="meal-type {{chef === item.openid ? 'meal-on' : ''}}" bindtap="tapChef" data-o="{{item.openid}}">{{item.label}}</view>
+      </view>
+    </view>
+    <view class="conf-row note-row">
+      <text class="conf-label">备注</text>
+      <input class="note-input" placeholder="口味要求，如：少辣 / 多放醋" value="{{note}}" bindinput="onNote" />
+    </view>
+  </view>
+
+  <view class="save-area">
+    <button class="btn-primary save-btn" disabled="{{items.length === 0 || submitting}}" bindtap="submit">
+      {{submitting ? '下单中…' : '下单（生成点菜单）'}}
+    </button>
+  </view>
+</block>

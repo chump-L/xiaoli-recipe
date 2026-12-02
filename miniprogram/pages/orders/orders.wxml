@@ -1,0 +1,34 @@
+<view wx:if="{{loading}}" class="page-status">加载中…</view>
+<view wx:elif="{{error}}" class="page-status">
+  <view>加载失败</view>
+  <button class="btn-primary retry" bindtap="refresh">重试</button>
+</view>
+<block wx:else>
+  <view wx:if="{{syncHint}}" class="sync-hint">👥 {{syncHint}}</view>
+  <view class="section-title">进行中（{{activeOrders.length}}）</view>
+  <view wx:if="{{activeOrders.length === 0}}" class="card text-secondary">还没有进行中的点菜单，去菜单页点几道菜吧</view>
+  <view wx:for="{{activeOrders}}" wx:key="_id" class="card order-card" bindtap="goDetail" data-id="{{item._id}}">
+    <view class="order-head">
+      <text class="order-seq"># {{item.seq}}</text>
+      <text class="order-meal">{{item.mealDate}} {{item.mealType}}</text>
+      <text class="order-status status-active">进行中</text>
+    </view>
+    <view class="order-dishes">{{item.dishSummary}}</view>
+    <view wx:if="{{item.note}}" class="order-note">📝 {{item.note}}</view>
+    <view class="order-people text-secondary">{{item.orderedByName}} 点的单 · 掌勺：{{item.chefName}}</view>
+  </view>
+
+  <view class="section-title">已开饭（{{closedOrders.length}}）</view>
+  <view wx:if="{{closedOrders.length === 0}}" class="card text-secondary">开饭记录会归档在这里</view>
+  <view wx:for="{{closedOrders}}" wx:key="_id" class="card order-card order-closed" bindtap="goDetail" data-id="{{item._id}}">
+    <view class="order-head">
+      <text class="order-seq"># {{item.seq}}</text>
+      <text class="order-meal">{{item.mealDate}} {{item.mealType}}</text>
+      <text class="order-status status-closed">已开饭</text>
+    </view>
+    <view class="order-dishes">{{item.dishSummary}}</view>
+    <view class="order-people text-secondary">开饭时间：{{item.closedLabel}}</view>
+    <view class="order-again" catchtap="reorder" data-id="{{item._id}}">再来一单</view>
+  </view>
+  <view class="bottom-space"></view>
+</block>

@@ -1,0 +1,16 @@
+# 微信开发者工具 / 工作区
+.workbuddy/
+.wbtmp-*/
+*.genie
+.idea/
+.vscode/
+
+# 依赖
+node_modules/
+package-lock.json
+
+# 日志与临时文件
+*.log
+logs/
+.DS_Store
+Thumbs.db

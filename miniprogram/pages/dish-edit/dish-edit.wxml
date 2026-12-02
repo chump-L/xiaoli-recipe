@@ -1,0 +1,104 @@
+<view class="ocr-bar" bindtap="onOcr">
+  <text class="ocr-icon">📷</text>
+  <view class="ocr-text">
+    <view class="ocr-title">{{ocrLoading ? '识别中…' : '截图识别菜谱'}}</view>
+    <view class="ocr-sub">从别处截图或拍一张，自动填进来，不用手打</view>
+  </view>
+  <text class="ocr-arrow">›</text>
+</view>
+
+<view class="ocr-bar paste-bar" bindtap="onTogglePaste">
+  <text class="ocr-icon">📝</text>
+  <view class="ocr-text">
+    <view class="ocr-title">粘贴菜谱文字</view>
+    <view class="ocr-sub">图片里长按「提取文字」复制，粘到这里自动拆分原料和步骤</view>
+  </view>
+  <text class="ocr-arrow">{{pasteOpen ? '⌃' : '›'}}</text>
+</view>
+
+<view class="card paste-card" wx:if="{{pasteOpen}}">
+  <textarea class="paste-input" placeholder="把菜谱文字粘到这里…&#10;例如：&#10;清蒸鲈鱼&#10;主料：鲈鱼 1条&#10;调料：葱 适量&#10;做法：&#10;1. 鱼处理干净，两面划刀&#10;2. 大火蒸8分钟" value="{{pasteText}}" bindinput="onPasteInput" maxlength="8000" auto-height />
+  <view class="paste-actions">
+    <view class="paste-clear" bindtap="onPasteClear">清空</view>
+    <view class="paste-btn {{pasteText ? '' : 'is-disabled'}}" bindtap="onParseText">{{pasteLoading ? '解析中…' : '解析并填入'}}</view>
+  </view>
+</view>
+
+<view class="card">
+  <view class="field-row">
+    <text class="field-label">菜名 *</text>
+    <input class="field-input" placeholder="如：红烧肉" value="{{name}}" bindinput="onName" />
+  </view>
+  <view class="field-row">
+    <text class="field-label">分类</text>
+    <picker range="{{categoryNames}}" value="{{categoryIndex}}" bindchange="onCategory">
+      <view class="picker-value">{{categoryName}} ▾</view>
+    </picker>
+  </view>
+  <view class="field-row">
+    <text class="field-label">难度</text>
+    <picker range="{{difficulties}}" value="{{difficultyIndex}}" bindchange="onDifficulty">
+      <view class="picker-value">{{difficulties[difficultyIndex]}} ▾</view>
+    </picker>
+  </view>
+  <view class="field-row">
+    <text class="field-label">预计用时</text>
+    <input class="field-input" type="number" placeholder="分钟数，选填" value="{{minutes}}" bindinput="onMinutes" />
+  </view>
+  <view class="field-row tag-row">
+    <text class="field-label">标签</text>
+    <view class="tag-wrap">
+      <view wx:for="{{presetTags}}" wx:key="*this" class="tag-chip {{tagOn[item] ? 'tag-chip-on' : ''}}" bindtap="toggleTag" data-tag="{{item}}">{{item}}</view>
+      <view wx:for="{{extraTags}}" wx:key="*this" class="tag-chip tag-chip-on" bindtap="toggleTag" data-tag="{{item}}">{{item}} ✕</view>
+    </view>
+  </view>
+  <view class="tag-custom-row">
+    <input class="tag-custom-input" placeholder="自定义标签，如：外婆味（最多 8 字）" value="{{customTag}}" bindinput="onCustomTag" bindconfirm="addCustomTag" confirm-type="done" maxlength="8" />
+    <view class="tag-custom-add" bindtap="addCustomTag">添加</view>
+  </view>
+  <view class="field-row cover-row">
+    <text class="field-label">成品图</text>
+    <image wx:if="{{cover}}" class="cover-preview" src="{{cover}}" mode="aspectFill" bindtap="chooseCover" />
+    <view wx:else class="cover-add" bindtap="chooseCover">＋ 选图</view>
+  </view>
+</view>
+
+<view class="section-title" id="ing-section">原料（名称 + 用量）</view>
+<view class="card" wx:for="{{ingGroups}}" wx:key="key" wx:for-item="group" wx:for-index="gIndex">
+  <view class="ing-group-title">{{group.label}}</view>
+  <view wx:for="{{group.rows}}" wx:key="index" wx:for-item="row" wx:for-index="rIndex" class="ing-edit-row">
+    <input class="ing-edit-name" placeholder="名称" value="{{row.name}}" bindinput="onIngField" data-g="{{gIndex}}" data-i="{{rIndex}}" data-f="name" />
+    <input class="ing-edit-amount" placeholder="用量" value="{{row.amount}}" bindinput="onIngField" data-g="{{gIndex}}" data-i="{{rIndex}}" data-f="amount" />
+    <view class="ing-del" catchtap="delIng" data-g="{{gIndex}}" data-i="{{rIndex}}">✕</view>
+  </view>
+  <view class="add-line" bindtap="addIng" data-g="{{gIndex}}">＋ 加{{group.label}}</view>
+</view>
+
+<view class="section-title">做法步骤</view>
+<view class="card">
+  <view wx:for="{{steps}}" wx:key="index" class="step-edit">
+    <view class="step-edit-head">
+      <text class="step-edit-no">第 {{index + 1}} 步</text>
+      <view class="step-edit-tools">
+        <input class="step-min-input" type="number" placeholder="计时?" value="{{item.minutes ? item.minutes : ''}}" bindinput="onStepMinutes" data-i="{{index}}" />
+        <text class="step-min-unit">分</text>
+        <view wx:if="{{item.img}}" class="step-img-ok" bindtap="chooseStepImg" data-i="{{index}}">图✓</view>
+        <view wx:else class="step-img-add" bindtap="chooseStepImg" data-i="{{index}}">配图</view>
+        <view class="ing-del" catchtap="delStep" data-i="{{index}}">✕</view>
+      </view>
+    </view>
+    <textarea class="step-textarea" placeholder="这一步怎么做？写「焖 8 分钟」会自动生成计时按钮" value="{{item.text}}" bindinput="onStepText" data-i="{{index}}" auto-height />
+  </view>
+  <view class="add-line" bindtap="addStep">＋ 加一步</view>
+</view>
+
+<view class="section-title">小贴士</view>
+<view class="card">
+  <textarea class="tips-textarea" placeholder="火候、替代食材等，选填" value="{{tips}}" bindinput="onTips" auto-height />
+</view>
+
+<view class="save-area">
+  <button class="btn-primary save-btn" disabled="{{saving}}" bindtap="save">
+    {{saving ? '保存中…' : '保存菜谱'}}
+  </button>
+</view>
